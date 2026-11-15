@@ -8793,6 +8793,10 @@ pre.command-output {
   width: auto;
   padding-bottom: 0.6rem;
 }
+[data-page="admin-status-needrestart"] .cbi-button + p.alert-message {
+  display: block !important;
+  text-align: center !important;
+}
 /* fix status */
 .node-status-overview > .main fieldset:nth-child(4) .td:nth-child(2),
 .node-status-processes > .main .table .tr .td:nth-child(3) {

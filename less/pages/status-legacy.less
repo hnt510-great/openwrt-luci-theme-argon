@@ -1,5 +1,11 @@
 // out: false
 
+// Keep the needrestart scan banner centered, including with a cached view JS.
+[data-page="admin-status-needrestart"] .cbi-button + p.alert-message {
+    display: block !important;
+    text-align: center !important;
+}
+
 // Legacy LuCI overview and process table compatibility.
 /* fix status */
 .node-status-overview>.main fieldset:nth-child(4) .td:nth-child(2),
