@@ -1,7 +1,5 @@
 'use strict';
 
-import { pow } from 'math';
-
 // The linear-sRGB/Oklab transforms below are ported from Culori 4.0.2.
 // https://github.com/Evercoder/culori/tree/v4.0.2/src/oklab
 // MIT License
@@ -23,7 +21,8 @@ import { pow } from 'math';
 // SOFTWARE.
 
 export function normalize_hex(value) {
-	if (type(value) != 'string' || !match(value, /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/))
+	if (type(value) != 'string' || (length(value) != 4 && length(value) != 7) ||
+	    substr(value, 0, 1) != '#' || match(substr(value, 1), /[^0-9a-fA-F]/))
 		return null;
 	if (length(value) == 4)
 		value = '#' + substr(value, 1, 1) + substr(value, 1, 1) +
@@ -32,7 +31,7 @@ export function normalize_hex(value) {
 };
 
 function linear(value) {
-	return value <= 0.04045 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4);
+	return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 }
 
 function rgb(hex) {
@@ -57,9 +56,9 @@ export function on_primary(color) {
 
 function oklab(hex) {
 	let v = map(rgb(hex), linear), r = v[0], g = v[1], b = v[2];
-	let l = pow(0.412221469470763 * r + 0.5363325372617348 * g + 0.0514459932675022 * b, 1.0 / 3);
-	let m = pow(0.2119034958178252 * r + 0.6806995506452344 * g + 0.1073969535369406 * b, 1.0 / 3);
-	let s = pow(0.0883024591900564 * r + 0.2817188391361215 * g + 0.6299787016738222 * b, 1.0 / 3);
+	let l = (0.412221469470763 * r + 0.5363325372617348 * g + 0.0514459932675022 * b) ** (1.0 / 3);
+	let m = (0.2119034958178252 * r + 0.6806995506452344 * g + 0.1073969535369406 * b) ** (1.0 / 3);
+	let s = (0.0883024591900564 * r + 0.2817188391361215 * g + 0.6299787016738222 * b) ** (1.0 / 3);
 	let a = 1.9779985324311684 * l - 2.4285922420485799 * m + 0.450593709617411 * s;
 	let b1 = 0.0259040424655478 * l + 0.7827717124575296 * m - 0.8086757549230774 * s;
 	// Achromatic seeds must not acquire a hue from floating-point noise.
@@ -69,9 +68,9 @@ function oklab(hex) {
 }
 
 function linear_rgb(l, a, b) {
-	let x = pow(l + 0.3963377773761749 * a + 0.2158037573099136 * b, 3);
-	let y = pow(l - 0.1055613458156586 * a - 0.0638541728258133 * b, 3);
-	let z = pow(l - 0.0894841775298119 * a - 1.2914855480194092 * b, 3);
+	let x = (l + 0.3963377773761749 * a + 0.2158037573099136 * b) ** 3;
+	let y = (l - 0.1055613458156586 * a - 0.0638541728258133 * b) ** 3;
+	let z = (l - 0.0894841775298119 * a - 1.2914855480194092 * b) ** 3;
 	return [4.0767416360759574 * x - 3.3077115392580616 * y + 0.2309699031821044 * z,
 		-1.2684379732850317 * x + 2.6097573492876887 * y - 0.3413193760026573 * z,
 		-0.0041960761386756 * x - 0.7034186179359362 * y + 1.7076146940746117 * z];
@@ -82,7 +81,7 @@ function in_gamut(v) {
 }
 
 function encode(v) {
-	let x = v <= 0.0031308 ? v * 12.92 : 1.055 * pow(v, 1.0 / 2.4) - 0.055;
+	let x = v <= 0.0031308 ? v * 12.92 : 1.055 * (v ** (1.0 / 2.4)) - 0.055;
 	return int((x < 0 ? 0 : x > 1 ? 1 : x) * 255 + 0.5);
 }
 

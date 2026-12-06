@@ -20,14 +20,14 @@
 {%
 	import { access, lsdir, lstat, readfile, stat } from 'fs';
 	import { cursor } from 'uci';
-	import { dark_palette, appearance_modes, on_primary } from 'luci.argon-palette';
+	import { dark_palette, appearance_modes, normalize_hex, on_primary } from 'luci.argon-palette';
 
 	let cfg = cursor();
 	http.prepare_content('text/html; charset=UTF-8');
 
 	//Custom settings
 	function validColor(value, fallback) {
-		return type(value) == 'string' && match(value, /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/) ? value : fallback;
+		return normalize_hex(value) ? value : fallback;
 	}
 
 	function validNumber(value, fallback, maximum) {
