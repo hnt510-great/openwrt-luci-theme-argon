@@ -135,7 +135,7 @@ function runUcodeSnippet(file, start, end, setup, result, settings = {}, hasConf
 }
 
 const configSetup = `
-import { dark_palette, appearance_modes } from 'luci.argon-palette';
+import { dark_palette, appearance_modes, normalize_hex } from 'luci.argon-palette';
 let cfg = { get_first: (packageName, section, key) => settings[key] };
 function access(path) { return hasConfig; }
 `;
