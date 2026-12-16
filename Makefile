@@ -12,8 +12,8 @@ LUCI_TITLE:=Argon Theme
 LUCI_DEPENDS:=+luci-base +wget-ssl +ca-bundle +jsonfilter +flock +coreutils +coreutils-timeout
 # Keep existing translation package names and the argon-config message domain.
 LUCI_BASENAME:=argon-config
-PKG_VERSION:=3.2.1
-PKG_RELEASE:=2
+PKG_VERSION:=3.2.2
+PKG_RELEASE:=1
 PKG_LICENSE:=Apache-2.0 MIT
 
 # LuCI derives translations independently of the theme version. Keep release
